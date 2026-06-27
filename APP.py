@@ -2,19 +2,12 @@ import streamlit as st
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-import json
 
 # Load environment variables from .env file
 load_dotenv()
 
-# Get the OpenAI API key from environment variables
-#open the config file and read the API Key
-with open('config.json') as config_file:
-    config = json.load(config_file)
-    open_api_key = config['open_api_key']
-
 # Initialize the OpenAI client
-client = OpenAI(api_key=open_api_key)
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 #App title
 st.title("AI Text Generator with OpenAI API")
